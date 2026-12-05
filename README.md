@@ -6,7 +6,7 @@
 
 ![version](https://img.shields.io/badge/version-1.5.0-ECA72C) ![fonts](https://img.shields.io/badge/fonts-15%20open--source-ECA72C) ![manifest](https://img.shields.io/badge/manifest-v3-blue) ![engine](https://img.shields.io/badge/Chrome%20%7C%20Edge-105%2B-0A66C2) ![csp](https://img.shields.io/badge/CSP-compatible-important) ![network](https://img.shields.io/badge/network-not%20required-success) ![license](https://img.shields.io/badge/license-MIT-green)
 
-![آیکن اکستنشن Persian Flow](PersianFlow-1.5.0/icons/icon128.png)
+![آیکن اکستنشن Persian Flow](                                                                                      PersianFlow-1.5.0/icons/icon128.png)
 
 ---
 
