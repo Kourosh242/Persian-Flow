@@ -107,8 +107,21 @@
     && chrome.runtime.onStartup && chrome.alarms;
 
   if (isExtensionEnv) {
+    // FIX-ALARM (v1.5.0): آلارم فقط در onInstalled ساخته می‌شد؛ مستندات کروم
+    // می‌گوید آلارمِ مهم باید «هر بار که سرویس‌ورکر بالا می‌آید» وجود داشتنش
+    // تضمین شود (پیش از کروم ۱۵۰ ماندگاریِ آلارم بین ری‌استارت‌ها قطعی نیست).
+    // این تابع idempotent است: فقط اگر آلارم نباشد می‌سازد.
+    var ensureAlarm = function () {
+      try {
+        chrome.alarms.get(ALARM_NAME, function (a) {
+          if (!a) chrome.alarms.create(ALARM_NAME, { periodInMinutes: ALARM_PERIOD_MIN });
+        });
+      } catch (e) {}
+    };
+    ensureAlarm();
+
     // ۱) با هر بار بالا آمدن کروم
-    chrome.runtime.onStartup.addListener(function () { checkUpdate("startup"); });
+    chrome.runtime.onStartup.addListener(function () { ensureAlarm(); checkUpdate("startup"); });
 
     // ۲) هنگام نصب/آپدیت + ساخت آلارم دوره‌ای
     chrome.runtime.onInstalled.addListener(function () {

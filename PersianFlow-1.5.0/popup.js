@@ -1,4 +1,4 @@
-// Persian Flow v1.4.0 — popup
+// Persian Flow v1.5.0 — popup
 // کلیدهای ذخیره‌سازی با نسخه‌های قبلی یکی است تا تنظیمات کاربر حفظ شود.
 // v1.2.0: دید انتخاب فونت داخل همان پاپ‌آپ (بدون تب جدید) + لیبل داینامیک.
 (function () {
@@ -7,6 +7,16 @@
   var toggleRTL    = document.getElementById("toggle-rtl");
   var toggleFont   = document.getElementById("toggle-font");
   var toggleDigits = document.getElementById("toggle-digits"); // v1.4.0: فارسی‌سازی اعداد
+
+  // FIX-VER (v1.5.0): برچسب نسخه از manifest خوانده می‌شود، نه متنِ hardcode —
+  // با bump نسخه‌ی بعدی دیگر پاپ‌آپ نسخه‌ی قدیمی را نشان نمی‌دهد.
+  try {
+    var verStr = "v" + chrome.runtime.getManifest().version;
+    var vt = document.getElementById("version-text");
+    var vs = document.getElementById("version-static");
+    if (vt) vt.textContent = verStr;
+    if (vs) vs.textContent = verStr;
+  } catch (e) {}
 
   /* ═══ v1.2.0: انتخاب فونت از رجیستری مشترک (pf-fonts.js) ═══ */
   var FONTS = (window.PF_FONTS && window.PF_FONTS.length) ? window.PF_FONTS : [];

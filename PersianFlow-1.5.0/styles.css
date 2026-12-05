@@ -1,5 +1,5 @@
 /* ============================================================
-   Persian Flow v1.4.0 — قوانین کلاس‌ها (تزریق از مسیر مانیفست)
+   Persian Flow v1.5.0 — قوانین کلاس‌ها (تزریق از مسیر مانیفست)
    ------------------------------------------------------------
    نکته: @font-face عمداً اینجا نیست! آدرس نسبی در CSS تزریقیِ
    مانیفست نسبت به URL خود صفحه ریزالو می‌شود و درخواست فونت به
@@ -30,6 +30,13 @@
 
 .__pf-rtl__:not(#__pfz__):not(#__pfz__):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)) {
   unicode-bidi: plaintext !important;
+}
+
+/* FIX-TA (v1.5.0): تراز راست فقط وقتی که سایت خودش وسط‌چین/جاستیفای نکرده
+   باشد. content.js پیش از اولین علامت‌گذاری ترازِ محاسبه‌شده را می‌خواند و
+   برای center/justify صفتِ data-pf-ta می‌گذارد؛ تیتر/زیرنویس/دکمه/thِ
+   وسط‌چین دیگر به راست نمی‌پرند (جهتِ متن همچنان plaintext است). */
+.__pf-rtl__:not(#__pfz__):not(#__pfz__):not([data-pf-ta]):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)) {
   text-align: right !important;
 }
 
@@ -58,8 +65,8 @@
    محصول: «فقط متن راست‌چین شود، هرگز لی‌آوت». پس این کلاس‌ها هیچ
    جهت/justifyی دست نمی‌زنند؛ فقط متنِ داخل همان ردیف راست‌چین و
    فونت‌دار می‌شود و ترتیب دیداریِ صفحه به‌کامل حفظ می‌ماند. */
-.__pf-rtlflex__:not(#__pfz__):not(#__pfz__):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)),
-.__pf-rtlflexend__:not(#__pfz__):not(#__pfz__):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)) {
+.__pf-rtlflex__:not(#__pfz__):not(#__pfz__):not([data-pf-ta]):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)),
+.__pf-rtlflexend__:not(#__pfz__):not(#__pfz__):not([data-pf-ta]):not(:has(ul, ol, dl, table, tbody, thead, tfoot, tr, section, article, aside, nav, header, footer, main, form, fieldset, dialog, figure, figcaption, iframe, video, audio, canvas, svg, picture, button, input, textarea, select, pre, blockquote, li, td, th, div, p, h1, h2, h3, h4, h5, h6, hr, address, dd, dt)) {
   text-align: right !important;
 }
 

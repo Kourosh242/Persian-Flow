@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Persian Flow v1.5.0 — تست محلی</title>
+<!-- شبیه‌سازی CSP سخت‌گیرانه مثل GitHub: هیچ فونت خارجی مجاز نیست -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+<style>
+  body { font-family: Arial, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 16px; background:#f7f7f7; }
+  .card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px 16px; margin:10px 0; }
+  .row { display:flex; gap:12px; align-items:center; }
+  .bubble { background:#e8f0fe; border-radius:12px; padding:8px 14px; }
+  h2 { font-size:14px; color:#666; }
+  .hint { font-size:12px; color:#888; margin:4px 0 8px; }
+  #editor { border:1px solid #ccc; border-radius:8px; padding:10px; min-height:44px; background:#fff; }
+  code { background:#eee; border-radius:4px; padding:1px 5px; }
+  .fields input, .fields textarea { width:100%; box-sizing:border-box; padding:8px; margin-bottom:8px; }
+  table { border-collapse:collapse; } th, td { border:1px solid #ddd; padding:6px 10px; }
+</style>
+</head>
+<body>
+
+<h1 style="font-size:18px">تست Persian Flow v1.5.0 (CSP فعال است — font-src 'self')</h1>
+<p style="font-size:12px;color:#777">اگر اکستنشن درست کار کند، همه متن‌های فارسی زیر باید راست‌چین و با فونت انتخاب‌شده نمایش داده شوند — با وجود CSP بالا. کنسول را باز کنید: نباید خطای CSP برای فونت ببینید. برای سناریوهای اعداد، تاگل «فارسی‌سازی اعداد» را در پاپ‌آپ روشن کنید.</p>
+
+<div class="card"><h2>۱. متن فارسی خالص</h2>
+<p>سلام! این یک متن کاملاً فارسی است که باید راست‌چین شود و فونت وزیرمتن بگیرد. قیمت ۱۲٬۵۰۰ تومان است.</p></div>
+
+<div class="card"><h2>۲. فارسی + انگلیسی مخلوط (غالب فارسی)</h2>
+<p>این مدل GPT-4 واقعاً عالی شده و reasoning آن از همه مدل‌ها بهتر است!</p></div>
+
+<div class="card"><h2>۲-ب. رگرسیون: شروع با لاتین اما متن فارسی‌غالب (باید RTL شود)</h2>
+<p>apt دانلودش کامل نشد. بذار وضعیت npm رو چک کنم و فقط بخش apt رو دوباره درست اجرا کنم — همه‌چیز فارسی است!</p></div>
+
+<div class="card"><h2>۳. جمله انگلیسی با یک کلمه فارسی (باید چپ‌چین بماند، فقط فونت بگیرد)</h2>
+<p>He said سلام during the meeting and everyone smiled at him.</p></div>
+
+<div class="card"><h2>۳-ب. پیام فارسیِ شروع‌شده با فارسی و پر از لاتین (باید RTL شود)</h2>
+<p>سلام پوشه uploads رو پاک کن و بریم برای ورژن 1.5.0 که اپدیت بدیم و این کاملاً در گیت هاب پوش شده، دمت گرم حرفه‌ای!</p></div>
+
+<div class="card"><h2>۴. حباب چت شبیه arena.ai (flex + justify-end → حباب کاربر باید راست بماند)</h2>
+<div class="row" style="justify-content:flex-end"><div class="bubble" style="background:#dcf8c6">سوال فارسی من: چطور از API استفاده کنم؟</div></div>
+<div class="row" style="margin-top:8px"><div class="bubble">پاسخ مدل: خیلی ساده! کافی است کلید API بسازی و یک درخواست POST ارسال کنی.</div></div>
+<div class="row" style="margin-top:8px;justify-content:flex-end"><div class="bubble" style="background:#dcf8c6">A mixed question about API rate limits چطور کار می‌کند؟</div></div></div>
+
+<div class="card"><h2>۵. تودرتوی inline (bold/italic)</h2>
+<div><span><b>این متن <i>فارسی</i> درون چند تگ تو در تو است</b></span></div></div>
+
+<div class="card" data-case="code-chip"><h2>۶. چیپ کد بین کلمات فارسی (خط باید یکدست RTL باشد؛ خودِ کد LTR و مونو)</h2>
+<div class="row" style="flex-wrap:wrap;gap:4px"><span>کامیت</span><code>b9afb33</code><span>با تگ</span><code>v1.5.0</code><span>روی شاخه‌ی</span><code>main</code><span>ثبت شد.</span></div>
+<p>برای نصب این دستور را اجرا کنید: <code>npm i persian-flow;</code> و بعد صفحه را ریلود کنید.</p></div>
+
+<div class="card" data-case="digits"><h2>۷. فارسی‌سازی اعداد (تاگل اعداد روشن) — فقط متن فارسی‌غالب</h2>
+<p class="hint">انتظار: در جمله‌ی اول «۱۴۰۴»، «۱۰:۴۵»، «۲.۵٪» و «۳×۴» فارسی شوند؛ هش، نسخه‌ی چسبیده، URL، GPT-4 و جمله‌ی انگلیسی دست‌نخورده بمانند.</p>
+<p>در سال 1404 ساعت 10:45 رشد 2.5% بود و 3×4 می‌شود 12.</p>
+<p>کامیت b9afb33 با تگ v1.5.0 و آدرس https://github.com/Kourosh242/Persian-Flow/pull/123 و مدل GPT-4 ثبت شد.</p>
+<p>He said سلام and then 3 people left at 10:45 (باید Latin بماند).</p></div>
+
+<div class="card" data-case="align"><h2>۸. ترازِ وسط‌چین سایت حفظ می‌شود (فقط ترازِ پیش‌فرض به راست می‌رود)</h2>
+<h3 style="text-align:center;margin:6px 0">عنوان وسط‌چین فارسی</h3>
+<p style="text-align:center">این یک زیرنویس وسط‌چین فارسی است و باید وسط بماند.</p>
+<p style="text-align:justify">این پاراگراف جاستیفای فارسی است و باید جاستیفای بماند؛ متنی کمی بلندتر تا ترازِ دوطرفه دیده شود و خط‌های متوالی را پر کند و کنار هم بنشیند.</p>
+<p><button style="width:220px;padding:6px">ذخیره‌ی تغییرات (وسط)</button></p>
+<table><tr><th style="text-align:center;width:220px">نام کاربری</th><th>ایمیل</th></tr><tr><td>کوروش</td><td>kourosh@example.com</td></tr></table>
+<p>این پاراگراف عادی است و باید راست‌چین شود.</p></div>
+
+<div class="card fields" data-case="fields"><h2>۹. فیلدها — فارسی تایپ کنید، خودش راست‌چین می‌شود</h2>
+<p class="hint">با تاگل اعداد روشن: در فیلد اول «سلام 2024» تایپ کنید ← ۲۰۲۴ می‌شود؛ در بقیه‌ی فیلدها ارقام همیشه لاتین می‌مانند.</p>
+<input type="text" placeholder="اینجا تایپ کنید (اعداد فارسی می‌شوند)...">
+<textarea placeholder="اینجا هم تایپ کنید..." style="height:56px"></textarea>
+<input type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد یکبار مصرف (OTP) — همیشه لاتین">
+<input type="text" autocomplete="cc-number" placeholder="شماره کارت — همیشه لاتین">
+<input type="text" maxlength="8" placeholder="maxlength=8 — از سقف نمی‌گذرد">
+<input type="text" dir="rtl" placeholder="فیلد با dir=rtl خودِ سایت — دست‌نخورده می‌ماند">
+<input type="password" placeholder="رمز — هرگز خوانده نمی‌شود"></div>
+
+<div class="card"><h2>۱۰. ادیتور contenteditable</h2>
+<div id="editor" contenteditable="true"></div></div>
+
+<div class="card"><h2>۱۱. Shadow DOM</h2>
+<div id="shadow-host"></div></div>
+
+<div class="card" data-case="shadow-nested"><h2>۱۲. Shadow DOM تودرتو و ریشه‌ی دیرمتصل‌شونده (باید حداکثر چند ثانیه بعد استایل بگیرند)</h2>
+<div id="shadow-nested-host"></div>
+<div id="shadow-late-host"></div></div>
+
+<div class="card"><h2>۱۳. محتوای داینامیک (هر ۲ ثانیه یک پیام اضافه می‌شود)</h2>
+<div id="feed"></div></div>
+
+<script>
+  // Shadow DOM ساده
+  const host = document.getElementById('shadow-host');
+  const sr = host.attachShadow({mode:'open'});
+  sr.innerHTML = '<p style="margin:0">این متن داخل Shadow DOM است و باید راست‌چین + وزیرمتن شود ✓</p>';
+
+  // Shadow DOM تودرتو
+  const nHost = document.getElementById('shadow-nested-host');
+  const nSr = nHost.attachShadow({mode:'open'});
+  nSr.innerHTML = '<p style="margin:0">سطح اول: این متن داخل اولین Shadow DOM است ✓</p><div id="inner"></div>';
+  const inner = nSr.getElementById('inner').attachShadow({mode:'open'});
+  inner.innerHTML = '<p style="margin:0">سطح دوم: این متن داخل Shadow DOM تودرتو است و باید راست‌چین شود ✓</p>';
+
+  // ریشه‌ی شدوی دیرمتصل‌شونده (۱ ثانیه بعد از لود)
+  setTimeout(() => {
+    const lSr = document.getElementById('shadow-late-host').attachShadow({mode:'open'});
+    lSr.innerHTML = '<p style="margin:0">این Shadow DOM یک ثانیه دیرتر ساخته شد و باید بعداً راست‌چین شود ✓</p>';
+  }, 1000);
+
+  // فید داینامیک
+  const msgs = [
+    'پیام اول: سلام دنیا!',
+    'پیام دوم: تست WebSocket وصل است',
+    'Hello world, pure English message here - should stay LTR.',
+    'پیام سوم با مشخصات: v2.5 و latency برابر 120ms است'
+  ];
+  let i = 0;
+  const feed = document.getElementById('feed');
+  setInterval(() => {
+    if (i >= msgs.length) return;
+    const d = document.createElement('div');
+    d.className = 'bubble';
+    d.style.margin = '6px 0';
+    d.textContent = msgs[i++];
+    feed.appendChild(d);
+  }, 2000);
+</script>
+</body>
+</html>

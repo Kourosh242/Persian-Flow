@@ -1,0 +1,12 @@
+{
+  "name": "persian-flow-regression",
+  "private": true,
+  "version": "1.5.0",
+  "description": "Regression tests for Persian Flow (real Chromium via Playwright). Dev-only; not part of the extension package.",
+  "scripts": {
+    "test": "node regression.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

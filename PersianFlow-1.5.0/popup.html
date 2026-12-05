@@ -168,6 +168,10 @@
     }
     .toggle input:checked + .slider { background: #ECA72C; }
     .toggle input:checked + .slider::before { transform: translateX(-16px); }
+    /* FIX-A11Y (v1.5.0): چک‌باکسِ تاگل با opacity:0 پنهان است؛ حلقه‌ی فوکوسِ
+       صفحه‌کلید باید روی slider دیده شود. */
+    .toggle input:focus-visible + .slider { outline: 2px solid #ECA72C; outline-offset: 2px; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #ecaa2c88; outline-offset: 1px; }
 
     /* ── Hint ── */
     .hint {
@@ -355,10 +359,10 @@
         </button>
       </div>
       <a id="version-badge" class="version version-link" href="#" target="_blank" rel="noopener" hidden>
-        <span id="version-text">v1.4.0</span>
+        <span id="version-text">v1.5.0</span>
         <span id="version-hint" class="version-hint">نسخه جدید موجود است</span>
       </a>
-      <span id="version-static" class="version">v1.4.0</span>
+      <span id="version-static" class="version">v1.5.0</span>
     </div>
 
     <div class="options">

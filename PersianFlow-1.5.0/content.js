@@ -1,6 +1,36 @@
 /* ============================================================
-   Persian Flow v1.4.0 — RTL + فونت فارسی (داینامیک) برای محتوا
+   Persian Flow v1.5.0 — RTL + فونت فارسی (داینامیک) برای محتوا
    ------------------------------------------------------------
+   v1.5.0 (بازبینیِ کد + رفعِ ۲۲ باگِ اثبات‌شده — همه با اجرای واقعی در
+   کروم بازتولید و پس از رفع دوباره تست شدند):
+   ✦ اعداد — FIX-NUM-DOM: تبدیل فقط در بلوکِ «فارسی‌غالب»؛ جمله‌ی انگلیسیِ
+     دارای یک کلمه‌ی فارسی دست‌نخورده می‌ماند.
+   ✦ اعداد — FIX-NUM-INV: ارقام در قضاوتِ جهت شرکت نمی‌کنند (bidi-ضعیف)؛
+     روشن‌کردنِ تاگل اعداد دیگر جهتِ بلوک را عوض نمی‌کند.
+   ✦ اعداد — FIX-DIG-TOKEN: faDigs «توکن‌محور» است؛ هش (b9afb33)، شناسه
+     (GPT-4، H2O)، نسخه‌ی چسبیده (v1.4.0) و URL متنی خراب نمی‌شوند.
+   ✦ تایپ — FIX-KB-CTX/SEM: تبدیل هنگام تایپ فقط با «زمینه‌ی فارسی» (آخرین
+     حرفِ قوی فارسی یا ادامه‌ی عددِ فارسی) و نه در OTP/کارت/نام‌کاربری/
+     inputmode=numeric/pattern/autocomplete حساس.
+   ✦ تایپ — FIX-KB-MAXLEN/UNDO: درج از خط‌لوله‌ی بومیِ execCommand (maxlength
+     دور زده نمی‌شود و Undo/Redo سالم می‌ماند)؛ setter فقط fallback است.
+   ✦ فیلدها — FIX-DIR: dir سایت بازنویسی نمی‌شود؛ dir=auto فقط روی فیلدِ بی‌dir
+     و دارای مقدار می‌نشیند (فیلدِ خالیِ سایتِ راست‌به‌چین دیگر ltr نمی‌شود).
+   ✦ فیلد رمز — FIX-PW: مقدارِ password هرگز خوانده/تحلیل/علامت‌گذاری نمی‌شود.
+   ✦ Shadow DOM — FIX-SH: کشفِ بدون سقفِ ۲٬۵۰۰ المان، با پشتیبانیِ
+     shadow rootهای تودرتو، TreeWalker و بودجه‌ی زمانی.
+   ✦ تراز — FIX-TA: وسط‌چین/جاستیفایِ سایت (تیتر، زیرنویس، دکمه، th) حفظ
+     می‌شود؛ فقط ترازِ پیش‌فرض/چپ به راست می‌رود (صفتِ data-pf-ta).
+   ✦ کارایی — FIX-BOOST: پاسِ کاملِ تاگل/بوت/سرریز دیگر رشته‌ی اصلی را
+     نمی‌بندد؛ قطعه‌های ~۱۰ms با yield (بدترین long task روی ۳۰هزار
+     پاراگراف از ۳٫۶ ثانیه به حدودِ ۰٫۲۵ ثانیه رسید).
+   ✦ فونت — FIX-FB: @font-faceِ وزیرمتن هم‌زمان با فونتِ فعال تعریف می‌شود تا
+     فال‌بکِ گلیف (لاتین/ارقام) واقعاً کار کند.
+   ✦ سایر: نامِ صحیحِ فونتِ Amiri («امیری»)، آلارمِ آپدیت در هر بیداریِ
+     سرویس‌ورکر تضمین می‌شود، برچسبِ نسخه‌ی پاپ‌آپ از manifest می‌آید،
+     حلقه‌ی فوکوسِ تاگل‌ها، minimum_chrome_version و کوتاه‌کردنِ توضیحِ
+     مانیفست (≤ ۱۳۲ نویسه).
+
    v1.4.0 (فارسی‌سازی اعداد — DIGITS + سفت‌کاری RTL):
    ✦ FIX-P: ردیف‌های flex خردشده‌ی ری‌اکت که چیپ کد (code/kbd/samp)
      هم بین spanها دارند حالا شناسایی و یکدست می‌شوند — قبلاً رد می‌شدند
@@ -23,7 +53,7 @@
      دیگر همگام می‌شوند (پیش‌تر فقط انتخابِ فونت sync می‌شد).
    ✦ FIX-Y: فرزندانِ داخل ادیتور contenteditable
      دیگر هرگز پردازش نمی‌شوند. قبلاً فقط «ریشه‌ی» ادیتور به applyField
-     فرستاده می‌شد ولی فرزندانِ داخلش (پaragرف‌های ری‌اکت/ProseMirror)
+     فرستاده می‌شد ولی فرزندانِ داخلش (پاراگراف‌های ری‌اکت/ProseMirror)
      از مسیرِ کانتینرِ عادی قضاوت، علامت (dir/font) و فارسی‌سازی اعداد
      می‌گرفتند — نتیجه: هنگام تایپ، DOM به‌تدریج mutate می‌شد، کرسر
      می‌پرید و ارقامِ تازه «به پشت متن پرتاب» می‌شدند یا ری‌رندرِ
@@ -139,6 +169,7 @@
   // FIX-RD: خطِ فارسیِ «آغازِ لاتین» (مثل: README (…): سلام …)
   var RTLDIR_CLASS   = "__pf-rtldir__";
   var DIR_MARK       = "data-pf-dir";
+  var TA_ATTR        = "data-pf-ta";       // v1.5.0: سایت وسط‌چین/جاستیفای بوده — تراز را نبر
   var FAM_ATTR       = "data-pf-fam";      // v1.2.0: کدام خانواده‌ی فونت فعال است
   var FAM_PREFIX     = "__pf-f-";
 
@@ -151,8 +182,9 @@
   var FLUSH_CAP          = 150;    // سقف پردازش در هر فریمِ موتاسیون
   var QUEUE_CAP          = 2000;   // سقف صف حافظه؛ پشت سرش sweep جایگزین است
   var SCAN_INTERVAL      = 4000;   // میلی‌ثانیه
-  var SHADOW_DISCOVER_MS = 8000;   // حداقل فاصله‌ی کشف idle
-  var SHADOW_DISCOVER_CAP = 2500;  // المان
+  var SHADOW_DISCOVER_MS = 3000;   // حداقل فاصله‌ی دو گذرِ کاملِ کشفِ idle
+  var SHADOW_STEP_MS     = 10;     // v1.5.0: بودجه‌ی زمانیِ هر گامِ کشفِ شدو (بدون سقفِ تعداد)
+  var BOOST_SLICE_MS     = 10;     // v1.5.0: برشِ زمانیِ هر قطعه‌ی پاسِ کاملِ غیرمسدودکننده
   var TICK_BUDGET_NODES  = 6000;   // گره‌ی متنِ پیمایش‌شده در هر تیک
   var TICK_BUDGET_MS     = 14;     // سقف زمانی هر تیک پیمایش (میلی‌ثانیه)
   var REAPPLY_BUDGET_MS  = 40;     // سقف زمانی بازارزیابی فوریِ علامت‌خورده‌ها
@@ -245,7 +277,9 @@
     "table","table-row","table-row-group","table-header-group","table-footer-group","table-column","table-column-group"
   ]);
 
-  var OK_INPUT_TYPES = new Set(["text","search","url","tel","email","password"]);
+  // FIX-PW (v1.5.0): password از لیست خارج شد — مقدارِ فیلدِ رمز هرگز خوانده
+  // یا تحلیل نمی‌شود و هیچ کلاس/صفتی روی آن نمی‌نشیند (حداقلِ دسترسی).
+  var OK_INPUT_TYPES = new Set(["text","search","url","tel","email"]);
 
   /* ─────────────── وضعیت ─────────────── */
 
@@ -281,13 +315,28 @@
     try { return chrome.runtime.getURL("fonts/"); } catch (e) { return ""; }
   }
 
-  function fontFaceCSS(base) {
-    var f = activeFont();
+  function faceCSS(f, base) {
     var css = "";
     for (var i = 0; i < f.faces.length; i++) {
       css += "@font-face{font-family:'" + f.family + "';font-style:normal;"
         + "font-weight:" + f.faces[i].weight + ";font-display:swap;"
         + "src:url('" + base + f.faces[i].file + "') format('woff2');}";
+    }
+    return css;
+  }
+
+  // FIX-FB (v1.5.0): پشته‌ی هر فونت «وزیرمتن» را به‌عنوان فال‌بکِ گلیف (لاتین،
+  // ارقام، علائم) نام می‌برد ولی فقط @font-faceِ فونتِ فعال تزریق می‌شد؛ پس
+  // برای فونت‌هایی مثل بهداد/ساحل گلیف‌های لاتین به فونت سیستم می‌رفتند (اثبات:
+  // CSS.getPlatformFontsForNode). حالا وزیرمتن هم تعریف می‌شود — مرورگر
+  // فایلش را فقط وقتی لازم شود (گلیفِ جا‌افتاده) دانلود می‌کند، پس هزینه‌ی
+  // شبکه‌ی اضافی ندارد.
+  function fontFaceCSS(base) {
+    var f = activeFont();
+    var css = faceCSS(f, base);
+    if (f.id !== "vazirmatn") {
+      var vz = fontById("vazirmatn");
+      if (vz && vz.id === "vazirmatn") css += faceCSS(vz, base);
     }
     return css;
   }
@@ -307,7 +356,9 @@
     // معادلِ دقیقِ styles.css (FIX: CLONE-DIVERGENT — نسخه‌ی شدو قدیمی بود و
     // direction:rtl روی فلکس داشت ⇒ آینهِ کاملِ لی‌آوت داخل شدوها؛ و هیچ
     // کارو/معافیتی نداشت). هر تغییر در styles.css باید اینجا هم بازتاب شود.
-    var s = "." + RTL_CLASS + Z + CARVE + "{unicode-bidi:plaintext!important;text-align:right!important}"
+    var NOTA = ":not([" + TA_ATTR + "])";
+    var s = "." + RTL_CLASS + Z + CARVE + "{unicode-bidi:plaintext!important}"
+      + "." + RTL_CLASS + Z + NOTA + CARVE + "{text-align:right!important}"
       + "." + RTLDIR_CLASS + ":not(#__pfz__):not(#__pfz__):not(li):not(dt):not(dd):not(td):not(th):not(:has(" + G + ")){direction:rtl!important;unicode-bidi:isolate!important}"
       + "." + RTL_CLASS + Z + " :is(pre,code,kbd,samp,tt,.cm-content,.monaco-editor),"
       + "." + RTLDIR_CLASS + Z + " :is(pre,code,kbd,samp,tt,.cm-content,.monaco-editor){"
@@ -316,8 +367,8 @@
       + "." + RTLDIR_CLASS + Z + " :is(input,textarea,select),"
       + "." + RTLFLEX_CLASS + Z + " :is(input,textarea,select),"
       + "." + RTLFLEXEND_CLASS + Z + " :is(input,textarea,select){unicode-bidi:plaintext!important}"
-      + "." + RTLFLEX_CLASS + Z + CARVE + "{text-align:right!important}"
-      + "." + RTLFLEXEND_CLASS + Z + CARVE + "{text-align:right!important}"
+      + "." + RTLFLEX_CLASS + Z + NOTA + CARVE + "{text-align:right!important}"
+      + "." + RTLFLEXEND_CLASS + Z + NOTA + CARVE + "{text-align:right!important}"
       + "." + FONT_CLASS + Z + CARVE + "," + "." + FONT_CLASS + ":not(#__pfz__)" + CARVE + " *{"
       + "font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif,"
       + "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji'!important;}";
@@ -668,7 +719,12 @@
   }
 
   function analyzeWindows(t, wins) {
-    var fa = 0, la = 0, first = 0; // first: 0=هیچ 1=فارسی 2=لاتین
+    // FIX-NUM-INV (v1.5.0): ارقام (لاتین یا فارسی) در bidi «ضعیف»اند؛ قبلاً
+    // ارقام فارسی (U+06F0–06F9 / U+0660–0669) جزو «حروف فارسی» شمرده می‌شدند و
+    // تبدیل اعداد خودش نسبت فارسی/لاتین را بالا می‌برد ⇒ روشن‌کردنِ تاگل اعداد
+    // می‌توانست جهتِ یک بلوک را عوض کند. حالا ارقام جداگانه (fd) شمرده می‌شوند و
+    // در قضاوتِ جهت شرکت نمی‌کنند؛ تحلیل قبل و بعد از تبدیل یکسان است.
+    var fa = 0, fd = 0, la = 0, first = 0; // first: 0=هیچ 1=فارسی 2=لاتین
     for (var wi = 0; wi < wins.length; wi++) {
     var a0 = wins[wi][0], b0 = wins[wi][1];
     for (var i = a0; i < b0; i++) {
@@ -678,7 +734,11 @@
       if (c >= 0x0600 && c <= 0x06FF || c >= 0x0750 && c <= 0x077F ||
           c >= 0x08A0 && c <= 0x08FF || c >= 0xFB50 && c <= 0xFDFF ||
           c >= 0xFE70 && c <= 0xFEFF) {
-        fa++; if (!first) first = 1;
+        if ((c >= 0x0660 && c <= 0x0669) || (c >= 0x06F0 && c <= 0x06F9)) {
+          fd++;
+        } else {
+          fa++; if (!first) first = 1;
+        }
       } else if ((c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A) ||
                  (c >= 0xC0 && c <= 0x24F && c !== 0xD7 && c !== 0xF7)) {
         // FIX-R (v1.4.0): × و ÷ در بازه‌ی Latin-Extended نیستند —
@@ -687,7 +747,10 @@
       }
     }
     }
-    if (!fa) return NO;
+    if (!fa && !fd) return NO;
+    // فقط ارقام فارسیِ ذاتیِ سایت (بدون هیچ حرفِ فارسی): فارسی‌دار است؛ اگر هیچ حرفِ
+    // لاتینی هم همراهش نباشد RTL هم می‌شود (سلول‌های عددی)؛ با حرفِ لاتین چپ‌چین می‌ماند.
+    if (!fa) return { fa: true, dominant: la === 0 };
     // FIX-B (تکمیل‌شده): تشخیص هوشمند دومرحله‌ای — نه صرفاً اولین حرف!
     //   الف) شروع فارسی → همیشه RTL (مثل plaintext؛ حتی با لاتینِ زیاد در میان)
     //   ب) شروع لاتین ولی سهم حروف فارسی ≥ ۰٫۳۵ → RTL
@@ -703,7 +766,7 @@
   // بلندترها: آغاز+پایان کامل (جایی که استریم/ویرایش رایج اتفاق می‌افتد)
   // + نمونه‌برداریِ میانه. FIX-W (v1.4.0): قبلاً از ۶۰۰ به بالا فقط
   // نمونه می‌آمد و یک ویرایشِ میانیِ با امضای تکراری می‌توانست قضاوت
-  // کهنه را زنده نگه دارد؛ حالا هر پیام معمولی（chat بای‌هزاران کاراکتر)
+  // کهنه را زنده نگه دارد؛ حالا هر پیامِ معمولی (حتی چت‌های چندهزارکاراکتری)
   // کامل هش می‌شود (هزینه‌اش با یک‌بار charCodeAt چندصدم میلی‌ثانیه است).
   function textSig(t) {
     var n = t.length;
@@ -739,8 +802,25 @@
     "A","SVG","CANVAS","IFRAME","OBJECT","EMBED","SELECT","TEXTAREA","INPUT","HEAD"
   ]);
 
+  // FIX-DIG-TOKEN (v1.5.0): قبلاً هر [0-9] کورکورانه عوض می‌شد و هش کامیت
+  // (b9afb33)، شناسه‌ها (GPT-4، H2O)، نسخه‌ی چسبیده به حرف (v1.4.0) و URL/آدرس‌های
+  // متنی (…/pull/123) خراب می‌شدند — متنِ کپی‌شده دیگر کار نمی‌کرد. حالا رشته به
+  // «توکن» (دنباله‌ی بدون فاصله و بدون حرفِ عربی/فارسی) شکسته می‌شود و توکنی که
+  // حرفِ لاتین دارد دست‌نخورده می‌ماند؛ توکنِ فقط‌رقمی (۱۰:۴۵، ۲٫۵٪، ۱۴۰۴/۰۵/۱۲،
+  // «۳×۴») همچنان کامل تبدیل می‌شود. × و ÷ حرف حساب نمی‌شوند. idempotent است.
+  var DIGIT_TOKEN_RE = /[^\s\u0600-\u06FF\u200C-\u200F]+/g;
+  var RE_ASCII_DIGIT = /[0-9]/;
+  var RE_LATIN_LETTER = /[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F]/;
+  function mapDigits(s) {
+    return s.replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+  }
   function faDigs(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+    s = String(s);
+    if (!RE_ASCII_DIGIT.test(s)) return s;
+    return s.replace(DIGIT_TOKEN_RE, function (tok) {
+      if (!RE_ASCII_DIGIT.test(tok) || RE_LATIN_LETTER.test(tok)) return tok;
+      return mapDigits(tok);
+    });
   }
 
   // آیا این گره‌متنی برای تبدیل اعداد امن است؟ (نه کد/لینک/ادیتور)
@@ -829,6 +909,23 @@
   var KB_BAD_INPUT_TYPES = { password: 1, number: 1, tel: 1, email: 1, url: 1, date: 1, time: 1,
                              "datetime-local": 1, month: 1, week: 1, range: 1, color: 1 };
 
+  // FIX-KB-SEM (v1.5.0): فیلدهایی که «معنای عددیِ لاتین» دارند (OTP، کارت،
+  // نام‌کاربری، کدپستی، تلفن، الگوی pattern) هرگز تبدیل نمی‌شوند.
+  var KB_BAD_AUTOCOMPLETE = /(one-time-code|cc-|username|password|email|tel|url|postal|transaction|bday|street|address-line)/i;
+  var KB_BAD_NAMES = /(^|[^a-z])(otp|one-?time|captcha|cvv|cvc|card|pin|passcode|username|user-?name|login|zip|postal|phone|mobile|tel)([^a-z]|$)/i;
+  function kbFieldSemanticsOk(t) {
+    try {
+      var im = String(t.getAttribute("inputmode") || "").toLowerCase();
+      if (im === "numeric" || im === "decimal" || im === "tel") return false;
+      var ac = t.getAttribute("autocomplete") || "";
+      if (ac && KB_BAD_AUTOCOMPLETE.test(ac)) return false;
+      if (t.getAttribute("pattern")) return false;
+      var nm = (t.getAttribute("name") || "") + " " + (t.id || "");
+      if (nm.trim() && KB_BAD_NAMES.test(nm)) return false;
+    } catch (e) {}
+    return true;
+  }
+
   function kbTargetOk(t) {
     if (!t || !t.tagName) return false;
     // ادیتورهای کد = اینمینیتی کد (رقمِ لاتین در کد حیاتی است)
@@ -840,18 +937,66 @@
       var ty = "text";
       try { ty = String(t.type || "text").toLowerCase(); } catch (e) {}
       try { if (t.readOnly || t.disabled) return false; } catch (e) { return false; }
-      return !KB_BAD_INPUT_TYPES[ty];
+      return !KB_BAD_INPUT_TYPES[ty] && kbFieldSemanticsOk(t);
     }
     if (tag === "TEXTAREA") {
-      try { return !(t.readOnly || t.disabled); } catch (e) { return false; }
+      try { return !(t.readOnly || t.disabled) && kbFieldSemanticsOk(t); } catch (e) { return false; }
     }
-    try { return t.isContentEditable === true; } catch (e) { return false; }
+    try { return t.isContentEditable === true && kbFieldSemanticsOk(t); } catch (e) { return false; }
   }
 
+  // FIX-KB-CTX (v1.5.0): تبدیلِ هنگام تایپ فقط وقتی که «زمینه‌ی فارسی» باشد —
+  // آخرین حرفِ قویِ پیش از نقطه‌ی درج فارسی باشد، یا نویسه‌ی دقیقاً قبلی خودش رقمِ
+  // فارسی باشد (ادامه‌ی یک عدد). فیلدِ خالی، متنِ انگلیسی، OTP، شماره کارت و
+  // نام‌کاربری دست‌نخورده می‌مانند.
+  function kbTextBefore(t) {
+    try {
+      var tag = t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        var st = t.selectionStart;
+        if (typeof st !== "number") return "";
+        return t.value.slice(Math.max(0, st - 400), st);
+      }
+      var doc = t.ownerDocument || document;
+      var win = doc.defaultView || window;
+      var sel = win.getSelection && win.getSelection();
+      if (!sel || !sel.rangeCount) return "";
+      var host = t;
+      while (host.parentElement && host.parentElement.isContentEditable) host = host.parentElement;
+      var r = sel.getRangeAt(0);
+      var pre = doc.createRange();
+      pre.selectNodeContents(host);
+      pre.setEnd(r.startContainer, r.startOffset);
+      var str = pre.toString();
+      return str.slice(Math.max(0, str.length - 400));
+    } catch (e) { return ""; }
+  }
+
+  function kbPersianContext(before) {
+    if (!before) return false;
+    var last = before.charCodeAt(before.length - 1);
+    if ((last >= 0x06F0 && last <= 0x06F9) || (last >= 0x0660 && last <= 0x0669)) return true;
+    for (var i = before.length - 1, k = 0; i >= 0 && k < 300; i--, k++) {
+      var c = before.charCodeAt(i);
+      if (c >= 0xDC00 && c <= 0xDFFF) continue; // نیمه‌ی دومِ surrogate (ایموجی): خنثی
+      if ((c >= 0x0660 && c <= 0x0669) || (c >= 0x06F0 && c <= 0x06F9)) continue; // ارقام: ضعیف
+      if ((c >= 0x0600 && c <= 0x06FF) || (c >= 0x0750 && c <= 0x077F) ||
+          (c >= 0x08A0 && c <= 0x08FF) || (c >= 0xFB50 && c <= 0xFDFF) ||
+          (c >= 0xFE70 && c <= 0xFEFF)) {
+        if (c === 0x060C || c === 0x061B || c === 0x061F) continue; // ، ؛ ؟ : علامت‌اند نه حرف
+        return true;
+      }
+      if ((c >= 0x41 && c <= 0x5A) || (c >= 0x61 && c <= 0x7A) ||
+          (c >= 0xC0 && c <= 0x24F && c !== 0xD7 && c !== 0xF7)) return false;
+    }
+    return false;
+  }
+
+  // «مقدارِ بومی + رویداد input» — فقط fallback (اگر execCommand در دسترس نبود).
   function kbInsertIntoField(win, t, faText) {
-    // «مقدارِ بومی + رویداد input» — همان روشِ ابزارهای ویرایشگر برای
-    // سازگاری با فیلدهای کنترل‌شده (React/Vue): setterِ بومیِ پروتوتایپ
-    // تا ردیابِ مقدارِ فریم‌ورک دور زده نشود؛ سپس رویداد input حباب‌دار.
+    // همان روشِ ابزارهای ویرایشگر برای سازگاری با فیلدهای کنترل‌شده
+    // (React/Vue): setterِ بومیِ پروتوتایپ تا ردیابِ مقدارِ فریم‌ورک دور
+    // زده نشود؛ سپس رویداد input حباب‌دار.
     var start, end;
     try { start = t.selectionStart; end = t.selectionEnd; } catch (e) { return; }
     if (typeof start !== "number" || typeof end !== "number") return;
@@ -878,22 +1023,37 @@
       var path = (typeof e.composedPath === "function") ? e.composedPath() : null;
       var t = (path && path.length) ? path[0] : e.target;
       if (!kbTargetOk(t)) return;
+      var tag = t.tagName;
+      var isField = (tag === "INPUT" || tag === "TEXTAREA");
+      // FIX-KB-CTX: بدونِ زمینه‌ی فارسی تبدیل نکن
+      if (!kbPersianContext(kbTextBefore(t))) return;
       var faText = faDigs(data);
       if (faText === data) return;
+      // FIX-KB-MAXLEN (v1.5.0): درجِ برنامه‌ای maxlength را دور می‌زد؛ اگر درج از
+      // سقف می‌گذرد، رویدادِ بومی را دست‌نخورده بگذار تا مرورگر خودش مهار کند.
+      if (isField) {
+        try {
+          var ml = t.maxLength;
+          if (typeof ml === "number" && ml >= 0) {
+            var selLen = (t.selectionEnd || 0) - (t.selectionStart || 0);
+            if (t.value.length - selLen + faText.length > ml) return;
+          }
+        } catch (e0) {}
+      }
       e.preventDefault();
       kbInserting = true;
       try {
-        var tag = t.tagName;
         var doc = t.ownerDocument || document;
         var win = doc.defaultView || window;
-        if (tag === "INPUT" || tag === "TEXTAREA") {
-          kbInsertIntoField(win, t, faText);
-        } else {
-          // contenteditable — درج از خط‌لوله‌ی ویرایشِ مرورگر؛ در
-          // غیاب execCommand، درجِ دستی در محلِ انتخاب (fallback).
-          var ok = false;
-          try { ok = !!(doc.execCommand && doc.execCommand("insertText", false, faText)); } catch (e2) { ok = false; }
-          if (!ok) {
+        // FIX-KB-UNDO (v1.5.0): درج از خط‌لوله‌ی بومیِ ویرایش (execCommand) تا
+        // تاریخچه‌ی Undo/Redo سالم بماند و maxlength/رویدادها بومی بمانند؛
+        // setterِ برنامه‌ای فقط fallback است (آن تاریخچه را خراب می‌کند).
+        var ok = false;
+        try { ok = !!(doc.execCommand && doc.execCommand("insertText", false, faText)); } catch (e2) { ok = false; }
+        if (!ok) {
+          if (isField) {
+            kbInsertIntoField(win, t, faText);
+          } else {
             try {
               var sel = win.getSelection && win.getSelection();
               if (sel && sel.rangeCount) {
@@ -924,6 +1084,20 @@
     return k;
   }
 
+  // FIX-TA (v1.5.0): قبلاً text-align:right!important تراز «وسط‌چین» سایت را
+  // می‌شکست (تیتر، زیرنویس، دکمه، th ← همه right). حالا پیش از اولین علامت‌گذاری
+  // تراز محاسبه‌شده خوانده می‌شود؛ center/justify حفظ می‌شود (فقط جهتِ متن
+  // plaintext می‌شود) و تنها ترازِ پیش‌فرض/چپ به راست می‌رود.
+  function taSync(el) {
+    try {
+      var cl = el.classList;
+      if (cl.contains(RTL_CLASS) || cl.contains(RTLFLEX_CLASS) || cl.contains(RTLFLEXEND_CLASS)) return;
+      var ta = getComputedStyle(el).textAlign || "";
+      if (/center|justify/i.test(ta)) el.setAttribute(TA_ATTR, "");
+      else el.removeAttribute(TA_ATTR);
+    } catch (e) {}
+  }
+
   function applyClasses(el, fa, dominant) {
     try {
       // قفلِ نهایی (گلوگاه واحد): هر مسیرِ علامت‌گذاری — اسکن، موتاسیون،
@@ -942,6 +1116,8 @@
         }
       }
       var wantRtl = !!(RTL_ENABLED && fa && dominant);
+      if (wantRtl) taSync(el);
+      else { try { el.removeAttribute(TA_ATTR); } catch (e0) {} }
       var kind = wantRtl ? flexFragKindCached(el) : 0;
       // کانتینر flex با فرگمنت‌های inline: plaintext کافی نیست — ظرفِ فلکس
       // هر span را جدا پاراگراف می‌بیند. با direction روی ظرف، ترتیب بصری
@@ -997,6 +1173,7 @@
       el.classList.remove(RTLDIR_CLASS);
       if (fam) el.classList.remove(famClass(fam));
       el.removeAttribute && el.removeAttribute(FAM_ATTR);
+      el.removeAttribute && el.removeAttribute(TA_ATTR);
     } catch (e) {}
     try { if (el.hasAttribute && el.hasAttribute(NUM_ATTR)) numRestore(el); } catch (e) {}
     try {
@@ -1040,7 +1217,9 @@
     applyClasses(el, r.fa, r.dominant);
 
     // v1.4.0 (DIGITS): اعدادِ بلوکِ فارسی → فارسی؛ خاموشی تاگل → بازگردانی دقیق
-    if (DIGITS_ENABLED && r.fa) numConvert(el);
+    // FIX-NUM-DOM (v1.5.0): فقط بلوکِ «فارسی‌غالب» — جمله‌ی انگلیسیِ دارای یک
+    // کلمه‌ی فارسی دیگر ارقامش عوض نمی‌شود (طبق وعده‌ی مستندات).
+    if (DIGITS_ENABLED && r.fa && r.dominant) numConvert(el);
     else if (el.hasAttribute && el.hasAttribute(NUM_ATTR)) numRestore(el);
 
     // FIX-H: بلوک یکدست — اگر ریل‌ای درون LI/TD/P/... RTL گرفت و کل بلوک
@@ -1173,11 +1352,29 @@
     // بدون قیدِ فارسی‌بودن به فیلدهای مجاز داده می‌شود: رفتارِ بومی — مقدار
     // فارسی ⇒ rtl، مقدارِ لاتین ⇒ ltr (و روی صفحاتِ انگلیسی‌محض هیچ تغییرِ
     // بصری رخ نمی‌دهد). خاموشی تاگل، مقدارِ اصلیِ سایت را بازمی‌گرداند.
+    // FIX-DIR (v1.5.0): قبلاً dir=auto روی «همه‌ی» فیلدها می‌نشست و dir سایت
+    // (rtl/ltr/auto) را بازنویسی می‌کرد؛ فیلدِ خالیِ سایتِ راست‌به‌چپ هم ltr می‌شد
+    // (اثبات: input dir=rtl خالی ← computed ltr). حالا:
+    //   • اگر سایت خودش dir گذاشته → دست نمی‌زنیم (انتخابِ سایت محترم است)؛
+    //   • فیلدِ خالی → همان جهتِ ارثیِ خودش (صفحه‌ی راست‌به‌چپ و انگلیسی بی‌تغییر)؛
+    //   • به‌محضِ داشتنِ مقدار → dir=auto بومی تا جهت از «محتوا» بیاید.
     if (RTL_ENABLED) {
-      if (!savedDirs.has(el)) savedDirs.set(el, el.getAttribute("dir"));
       try {
-        if (el.getAttribute("dir") !== "auto") el.setAttribute("dir", "auto");
-        el.setAttribute(DIR_MARK, "");
+        var curDir = el.getAttribute("dir");
+        var ours = el.hasAttribute(DIR_MARK);
+        if (ours && curDir !== "auto") {
+          // سایت بعد از ما dir را عوض کرده → از این به بعد مالکِ آن سایت است
+          savedDirs.delete(el);
+          el.removeAttribute(DIR_MARK);
+        } else if (!curDir || ours) {
+          if (t !== "") {
+            if (!savedDirs.has(el)) savedDirs.set(el, curDir);
+            if (curDir !== "auto") el.setAttribute("dir", "auto");
+            el.setAttribute(DIR_MARK, "");
+          } else {
+            restoreDir(el);
+          }
+        }
       } catch (e) {}
     } else {
       restoreDir(el);
@@ -1236,6 +1433,15 @@
 
   /* ─────────────── Shadow DOM ─────────────── */
 
+  // FIX-SH (v1.5.0): کشفِ شدو روی «کلِ سند» و «شدوهای تودرتو» — قبلاً
+  // querySelectorAll("*") با سقفِ ۲٬۵۰۰ المان بود (میزبان‌های بعد از آن
+  // هرگز کشف نمی‌شدند) و درونِ یک shadow root هیچ میزبانِ تودرتویی جست‌وجو
+  // نمی‌شد. حالا یک صفِ ریشه‌ها با TreeWalker و بودجه‌ی زمانی پیمایش می‌شود
+  // (بدون سقفِ تعداد، بدون قفل‌کردن رشته)؛ هر shadow root تازه‌کشف‌شده خودش
+  // برای میزبان‌های تودرتو در صف می‌افتد.
+  var shadowQueue = [];     // ریشه‌هایی که هنوز برای میزبانِ شدو پیمایش نشده‌اند
+  var shadowWalker = null;
+
   function attachShadow(sr) {
     if (!sr || shadowRoots.has(sr)) return;
     shadowRoots.add(sr);
@@ -1245,22 +1451,35 @@
       sr.addEventListener("input", inputHandler, true);
     } catch (e) {}
     scanRoot(sr);
+    shadowQueue.push(sr); // میزبان‌های تودرتو
   }
 
   var lastShadowDiscover = 0;
   function discoverShadows(force) {
-    if (!force) {
-      var now = Date.now();
-      if (now - lastShadowDiscover < SHADOW_DISCOVER_MS) return;
-      lastShadowDiscover = now;
-    }
-    try {
-      var els = document.querySelectorAll("*");
-      var limit = Math.min(els.length, SHADOW_DISCOVER_CAP);
-      for (var i = 0; i < limit; i++) {
-        if (els[i].shadowRoot) attachShadow(els[i].shadowRoot);
+    var busy = !!(shadowWalker || shadowQueue.length);
+    if (!busy) {
+      if (!force) {
+        var now = Date.now();
+        if (now - lastShadowDiscover < SHADOW_DISCOVER_MS) return;
+        lastShadowDiscover = now;
       }
-    } catch (e) {}
+      if (!document.documentElement) return;
+      shadowQueue.push(document.documentElement);
+    }
+    var t0 = Date.now(), n = 0;
+    try {
+      for (;;) {
+        if (!shadowWalker) {
+          var root = shadowQueue.shift();
+          if (!root) return;
+          shadowWalker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null);
+        }
+        var node = shadowWalker.nextNode();
+        if (!node) { shadowWalker = null; continue; }
+        if (node.shadowRoot) attachShadow(node.shadowRoot);
+        if ((++n & 127) === 0 && (Date.now() - t0) > SHADOW_STEP_MS) return; // ادامه در گامِ بعد
+      }
+    } catch (e) { shadowWalker = null; }
   }
 
   var probeTimer = null;
@@ -1276,7 +1495,7 @@
 
   function stripRoot(root) {
     try {
-      var els = root.querySelectorAll("." + RTL_CLASS + ",." + FONT_CLASS + ",." + RTLFLEX_CLASS + ",." + RTLFLEXEND_CLASS + ",." + RTLDIR_CLASS + ",[" + DIR_MARK + "],[" + FAM_ATTR + "],[" + NUM_ATTR + "]"); // FIX-SR
+      var els = root.querySelectorAll("." + RTL_CLASS + ",." + FONT_CLASS + ",." + RTLFLEX_CLASS + ",." + RTLFLEXEND_CLASS + ",." + RTLDIR_CLASS + ",[" + DIR_MARK + "],[" + FAM_ATTR + "],[" + NUM_ATTR + "],[" + TA_ATTR + "]"); // FIX-SR
       for (var i = 0; i < els.length; i++) clearEl(els[i]);
     } catch (e) {}
   }
@@ -1327,6 +1546,32 @@
     } catch (e) {}
   }
 
+  var boostWalker = null, boostTimer = null;
+  function boostStep() {
+    boostTimer = null;
+    var w = boostWalker;
+    if (!w) return;
+    var t0 = Date.now(), cnt = 0;
+    try {
+      for (;;) {
+        var nx = w.nextNode();
+        if (!nx) { boostWalker = null; return; }
+        var c = getContainer(nx);
+        if (c) applyEl(c);
+        if ((++cnt & 3) === 0 && (Date.now() - t0) > BOOST_SLICE_MS) break;
+      }
+    } catch (e) { boostWalker = null; return; }
+    boostTimer = setTimeout(boostStep, 0); // yield به ورودی/رندر
+  }
+  function startBoost() {
+    if (!document.body) return;
+    try {
+      // walker تازه = پاسِ کامل از ابتدا (restart امن است؛ کار تکراری فقط idempotent است)
+      boostWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: acceptNode });
+    } catch (e) { boostWalker = null; return; }
+    if (!boostTimer) boostTimer = setTimeout(boostStep, 0);
+  }
+
   function scanAll(boost) {
     if (!document.body) return;
 
@@ -1339,13 +1584,12 @@
     //    تیک‌های بعدی فقط پوششِ افزایشی می‌دهند.
     //  • تیکِ معمولی: یک گامِ بودجه‌دارِ cursor (رسیدگی افزایشیِ ادامه‌دار).
     if (boost) {
-      var guard = 0;
-      while (!cursorStep(24000)) {
-        if (++guard > 400) { // نرده‌ی امنیتِ خالص در برابر سندِ هیولای غیرمعمول
-          scheduleSweepScan();
-          break;
-        }
-      }
+      // FIX-BOOST (v1.5.0): قبلاً این پاس همگام بود و تا ۴۰۰×۱۴ms (≈۵٫۶ ثانیه؛
+      // در اندازه‌گیری روی ۳۰هزار پاراگراف یک long task تک ۳٫۶ ثانیه‌ای) رشته‌ی
+      // اصلی را می‌بست. حالا همان پاسِ کامل (از ابتدای سند، تا تهِ سند) در
+      // قطعه‌های ~۱۰ms با yield بین قطعه‌ها اجرا می‌شود: تضمینِ «هیچ پیامی
+      // برای همیشه جا نمی‌ماند» حفظ و ورودی/اسکرول مسدود نمی‌شود.
+      startBoost();
     } else {
       cursorStep(TICK_BUDGET_NODES);
     }
@@ -1649,8 +1893,8 @@
       } else {
         cursorStep(TICK_BUDGET_NODES); // پیمایش آرامِ ادامه‌دار صفحه
         pruneMarkedTickWindow(); // FIX-SM: بازقضاوتِ پنجره‌دار علامت‌ها
-        discoverShadows(); // داخلی throttled است
       }
+      discoverShadows(); // داخلی throttled و بودجه‌دار است (v1.5.0: روی صفحه‌ی شلوغ هم)
     }, SCAN_INTERVAL);
   }
 
